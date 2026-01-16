@@ -134,7 +134,7 @@ const GallerySection: React.FC<GallerySectionProps> = ({ onSelectStyle }) => {
         {/* Bottom Call to Action */}
         <div className="mt-24 p-12 rounded-[3rem] bg-orange-50/50 border border-orange-100 text-center relative overflow-hidden">
            <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-white/40 rounded-full blur-3xl" />
-           <p className="text-sm font-bold uppercase tracking-[0.3em] text-orange-800 mb-4">The SoulPet Standard</p>
+           <p className="text-sm font-bold uppercase tracking-[0.3em] text-orange-800 mb-4">The SoulPetsUS Standard</p>
            <h3 className="text-3xl font-serif text-gray-900 mb-8 max-w-2xl mx-auto">
              Whether they're running through gardens or watching from the stars, we bring their essence back to your home.
            </h3>

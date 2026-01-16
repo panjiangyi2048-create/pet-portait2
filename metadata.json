@@ -1,6 +1,6 @@
 {
-  "name": " Capture Their Soul",
-  "description": "A premium pet portrait e-commerce site focusing on emotional connection and eternal memories.",
+  "name": "Capture Their Soul",
+  "description": "A premium pet portrait e-commerce site focusing on emotional connection and eternal memories with SoulPetsUS.",
   "requestFramePermissions": [
     "camera"
   ]

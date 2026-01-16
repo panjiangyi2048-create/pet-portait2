@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Upload, Camera, Trash2, Check, Star, Sparkles, MessageSquare, Palette, Type as TypeIcon, Heart, Info, ChevronRight, Wand2 } from 'lucide-react';
+import { Upload, Camera, Trash2, Check, Star, Sparkles, MessageSquare, Palette, Type as TypeIcon, Heart, Info, ChevronRight, Wand2, Loader2 } from 'lucide-react';
 import { BackgroundOption, BackgroundType, FontType, AngelicTouch, CustomizationState } from '../types';
 import { BACKGROUNDS, DEDICATION_PRESETS } from '../constants';
 
@@ -21,10 +21,10 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
   });
 
   const [activeTab, setActiveTab] = useState<'photo' | 'background' | 'details' | 'extras'>('background');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const toyInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync background if changed from parent (gallery)
   useEffect(() => {
     if (initialBackground) {
       setState(prev => ({ ...prev, background: initialBackground }));
@@ -42,21 +42,57 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
     }
   };
 
+  /**
+   * Shopify Integration Logic
+   * This sends the customization data to the parent window (Shopify)
+   */
+  const handleAddToCart = () => {
+    if (!state.petImage) {
+      setActiveTab('photo');
+      alert("Please upload a photo of your pet first.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    const payload = {
+      "Pet Name": state.petName || "Unnamed Soul",
+      "Dedication": state.dedication || "No dedication",
+      "Style": state.background.name,
+      "Font": state.font,
+      "Angelic Touch": state.angelicTouch,
+      "Include Toy": state.includeToy ? "Yes" : "No",
+      "_PetImageBase64": state.petImage, // Hidden property (starts with underscore)
+      "_ToyImageBase64": state.toyImage || "None"
+    };
+
+    // Communicating with Shopify Parent Window
+    window.parent.postMessage({
+      type: 'ADD_TO_CART',
+      payload: payload
+    }, '*');
+
+    // Simulate local success for standalone demo
+    setTimeout(() => {
+      console.log("Customization sent to Shopify:", payload);
+      setIsSubmitting(false);
+    }, 1500);
+  };
+
   const categories = [
-    { id: BackgroundType.MINIMALIST, title: 'The Minimalist', subtitle: '极简纯色系列 - To highlight their soul' },
-    { id: BackgroundType.WATERCOLOR, title: 'The Watercolor Dream', subtitle: '水彩晕染系列 - Dreamy & Ethereal memories' },
-    { id: BackgroundType.ABSTRACT, title: 'The Abstract Shapes', subtitle: '抽象几何系列 - For the playful goofball' },
-    { id: BackgroundType.BOTANICAL, title: 'The Botanical', subtitle: '植物花卉系列 - For the nature lovers' },
-    { id: BackgroundType.MEMORIAL, title: 'Heavenly Memorial', subtitle: '天堂系列 - Forever Watching Over You' },
-    { id: BackgroundType.CUSTOM, title: 'Original Background', subtitle: '使用原图背景 - Keep a specific moment' },
+    { id: BackgroundType.MINIMALIST, title: 'The Minimalist', subtitle: 'Pure Color Series - To highlight their soul' },
+    { id: BackgroundType.WATERCOLOR, title: 'The Watercolor Dream', subtitle: 'Watercolor Series - Dreamy & Ethereal memories' },
+    { id: BackgroundType.ABSTRACT, title: 'The Abstract Shapes', subtitle: 'Geometric Series - For the playful goofball' },
+    { id: BackgroundType.BOTANICAL, title: 'The Botanical', subtitle: 'Nature Series - For the nature lovers' },
+    { id: BackgroundType.MEMORIAL, title: 'Heavenly Memorial', subtitle: 'Heaven Series - Forever Watching Over You' },
+    { id: BackgroundType.CUSTOM, title: 'Original Background', subtitle: 'Use Original Photo - Keep a specific moment' },
   ];
 
   return (
     <div className="flex flex-col xl:flex-row gap-12 items-start">
-      {/* Preview Section - Larger on desktop */}
+      {/* Preview Section */}
       <div className="w-full xl:w-[45%] sticky top-28">
         <div className="relative rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] bg-white border-[16px] border-white ring-1 ring-gray-100 aspect-[4/5] flex flex-col items-center justify-center grainy group">
-          {/* Dynamic Background */}
           <div 
             className="absolute inset-0 transition-all duration-1000 ease-in-out" 
             style={{ 
@@ -66,7 +102,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
             }} 
           />
           
-          {/* Main Portrait Simulation */}
           <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-12 text-center">
             {state.petImage ? (
               <div className="relative">
@@ -88,12 +123,10 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
               </div>
             )}
 
-            {/* Angelic Elements */}
             {state.angelicTouch === AngelicTouch.HALO && (
               <div className="absolute top-[12%] left-1/2 -translate-x-1/2 w-40 h-10 border-[3px] border-yellow-200/40 rounded-[100%] blur-[2px] z-20 animate-[bounce_3s_infinite]" />
             )}
 
-            {/* Text elements */}
             <div className="mt-10 space-y-3 relative z-20">
               <h3 className={`text-4xl md:text-6xl text-gray-800 transition-all ${
                 state.font === FontType.SERIF ? 'font-serif' : 
@@ -109,7 +142,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
               )}
             </div>
 
-            {/* Favorite Toy Mini Preview */}
             {state.includeToy && state.toyImage && (
               <div className="absolute bottom-10 right-10 w-28 h-28 rounded-3xl border-4 border-white shadow-2xl overflow-hidden transform rotate-12 transition-all hover:rotate-0 hover:scale-110">
                 <img src={state.toyImage} alt="Toy" className="w-full h-full object-cover" />
@@ -131,9 +163,8 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
         </div>
       </div>
 
-      {/* Control Section - Fills the rest */}
+      {/* Control Section */}
       <div className="flex-1 w-full space-y-12">
-        {/* Step Navigation */}
         <div className="grid grid-cols-4 gap-2 bg-gray-50 p-2 rounded-2xl border border-gray-100">
           {[
             { id: 'photo', icon: Camera, label: 'Memory' },
@@ -154,7 +185,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
           ))}
         </div>
 
-        {/* Tab Content: Background (The main event) */}
         {activeTab === 'background' && (
           <div className="space-y-16 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-10">
             <div className="border-l-4 border-orange-600 pl-6">
@@ -195,12 +225,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
                           {bg.description}
                         </p>
                       </div>
-                      
-                      {category.id === BackgroundType.MEMORIAL && (
-                        <div className="absolute top-4 right-4">
-                           <Star className="w-4 h-4 text-orange-400 fill-current opacity-40" />
-                        </div>
-                      )}
                     </button>
                   ))}
                 </div>
@@ -209,7 +233,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
           </div>
         )}
 
-        {/* Tab Content: Photo */}
         {activeTab === 'photo' && (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="border-l-4 border-gray-900 pl-6">
@@ -226,7 +249,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
                 <Upload className="w-8 h-8 text-orange-600" />
               </div>
               <p className="font-serif text-xl text-gray-800">Tap to browse your library</p>
-              <p className="text-sm text-gray-400 mt-2">“把手机里那张糊掉的照片，变成可以传家的艺术品。”</p>
               
               {state.petImage && (
                 <div className="absolute inset-4 bg-white/95 rounded-[2rem] flex flex-col items-center justify-center p-8 text-center animate-in zoom-in-95">
@@ -234,7 +256,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
                     <Check className="w-8 h-8 text-green-600" />
                   </div>
                   <p className="text-lg font-bold text-gray-900 mb-1">Memory Captured</p>
-                  <p className="text-sm text-gray-500 mb-6">Our artists are ready to bring this to life.</p>
                   <button className="text-xs font-bold uppercase tracking-widest text-orange-600 hover:underline">Change Photo</button>
                 </div>
               )}
@@ -242,7 +263,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
           </div>
         )}
 
-        {/* Tab Content: Details */}
         {activeTab === 'details' && (
           <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="border-l-4 border-gray-900 pl-6">
@@ -306,12 +326,11 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
           </div>
         )}
 
-        {/* Tab Content: Extras */}
         {activeTab === 'extras' && (
           <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="border-l-4 border-orange-600 pl-6">
               <h3 className="text-3xl font-serif text-gray-900 mb-2">The Angelic Touches</h3>
-              <p className="text-gray-500 font-light">“它在天堂过得很好 (The Comfort of Art)”</p>
+              <p className="text-gray-500 font-light">"The Comfort of Art: A tribute to their eternal spirit."</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -329,18 +348,11 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
                      <Heart className="w-7 h-7 text-gray-200" />}
                   </div>
                   <span className="text-sm font-bold text-gray-800">{touch}</span>
-                  <p className="text-[10px] text-gray-400 mt-1 uppercase tracking-tighter">
-                    {touch === AngelicTouch.NONE ? 'Classic Portrait' : 'Angelic Upgrade'}
-                  </p>
                 </button>
               ))}
             </div>
 
             <div className="p-10 rounded-[3rem] bg-gray-900 text-white relative overflow-hidden group">
-               <div className="absolute -top-12 -right-12 p-4 opacity-5 group-hover:scale-110 transition-transform duration-1000">
-                  <Heart className="w-64 h-64 fill-white" />
-               </div>
-               
                <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                  <div className="flex-grow space-y-4">
                     <div className="flex items-center space-x-3">
@@ -377,7 +389,6 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
           </div>
         )}
 
-        {/* Pricing & Checkout */}
         <div className="pt-10 border-t-2 border-gray-50 flex flex-col md:flex-row items-center justify-between gap-10">
           <div className="text-center md:text-left">
             <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-2 block">Heirloom Investment</span>
@@ -390,11 +401,24 @@ const ProductCustomizer: React.FC<ProductCustomizerProps> = ({ initialBackground
             </div>
           </div>
           
-          <button className="w-full md:w-auto px-16 py-8 bg-gray-900 text-white rounded-[2rem] text-xl font-bold hover:bg-black transition-all shadow-[0_20px_40px_rgba(0,0,0,0.15)] active:scale-95 group relative overflow-hidden">
+          <button 
+            disabled={isSubmitting}
+            onClick={handleAddToCart}
+            className="w-full md:w-auto px-16 py-8 bg-gray-900 text-white rounded-[2rem] text-xl font-bold hover:bg-black transition-all shadow-[0_20px_40px_rgba(0,0,0,0.15)] active:scale-95 group relative overflow-hidden disabled:opacity-50"
+          >
              <div className="absolute inset-0 bg-gradient-to-r from-orange-600/0 via-orange-600/10 to-orange-600/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
              <span className="relative flex items-center justify-center">
-                Preserve This Memory
-                <ChevronRight className="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform" />
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="mr-3 w-6 h-6 animate-spin" />
+                    Adding to Cart...
+                  </>
+                ) : (
+                  <>
+                    Preserve This Memory
+                    <ChevronRight className="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
              </span>
           </button>
         </div>

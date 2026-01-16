@@ -8,24 +8,24 @@ const StorySection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="space-y-6">
             <h2 className="text-3xl md:text-5xl font-serif text-gray-900 leading-tight">
-              致那些教会我们<br />
-              <span className="italic text-orange-800 font-normal">“爱”的毛孩子们</span>
+              To the ones who taught us<br />
+              <span className="italic text-orange-800 font-normal">the true meaning of love</span>
             </h2>
             
             <p className="text-lg text-gray-700 leading-relaxed font-light">
-              “我们都知道那个残酷的事实：它们的生命比我们短得多。”
+              "We all know the painful truth: their lives are far shorter than ours."
             </p>
             
             <p className="text-lg text-gray-700 leading-relaxed font-light">
-              我创办这个品牌的契机，是当我看着我的金毛变老时。它的胡须白了，脚步慢了。我翻遍手机，有几千张照片，但没有一张能真正代表它看着我时的那种眼神。
+              The inspiration for this brand came when I looked at my aging Golden Retriever. His muzzle had turned white, and his steps grew slow. I scrolled through thousands of photos on my phone, but none truly captured that specific look he gave me—the one that felt like home.
             </p>
 
             <blockquote className="border-l-4 border-orange-200 pl-6 py-2 italic text-gray-600 text-xl">
-              “照片会丢失，云端会遗忘。但在数字时代，我们真正拥有的记忆太少了。”
+              "Photos can be lost, and digital clouds can fade. In this fast-paced age, we have so few things that truly last."
             </blockquote>
 
             <p className="text-lg text-gray-700 leading-relaxed font-light">
-              所以我们不想只做“图片处理”。我们是一群想要对抗时间的宠物主。我们拿起画笔，不是为了复制照片，而是为了<span className="font-bold text-gray-900">Capture Their Soul</span>。
+              We refuse to just do "image processing." We are a group of pet owners fighting against time. We pick up the brush not just to copy a photograph, but to <span className="font-bold text-gray-900">Capture Their Soul</span>.
             </p>
           </div>
 
@@ -39,7 +39,7 @@ const StorySection: React.FC = () => {
             </div>
             <div className="absolute -bottom-8 -left-8 bg-white p-8 rounded-2xl shadow-xl max-w-xs border border-orange-50">
               <p className="font-serif text-2xl text-orange-900 mb-2">Our Promise</p>
-              <p className="text-sm text-gray-600">把那一瞬的眼神，变成墙上永恒的艺术品。这是我们对它的承诺，也是给你的承诺。</p>
+              <p className="text-sm text-gray-600">Turning that one fleeting look into an eternal masterpiece on your wall. This is our promise to them, and to you.</p>
             </div>
           </div>
         </div>

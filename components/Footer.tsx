@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
               <div className="p-2 bg-orange-100 rounded-full">
                 <Heart className="w-5 h-5 text-orange-600 fill-current" />
               </div>
-              <span className="text-2xl font-serif font-bold tracking-tight text-gray-900">SoulPet</span>
+              <span className="text-2xl font-serif font-bold tracking-tight text-gray-900">SoulPetsUS</span>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed">
               Capture Their Soul. Keep Them Forever. We believe every pet is a family member whose memory deserves to be turned into a masterpiece.
@@ -62,7 +62,7 @@ const Footer: React.FC = () => {
         
         <div className="border-t border-gray-100 pt-10 flex flex-col md:row items-center justify-between gap-6">
           <p className="text-xs text-gray-400">
-            &copy; {new Date().getFullYear()} SoulPet Artworks Inc. All rights reserved.
+            &copy; {new Date().getFullYear()} SoulPetsUS Artworks Inc. All rights reserved.
           </p>
           <div className="flex items-center space-x-6">
             <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" className="h-4 opacity-50 grayscale" alt="PayPal" />

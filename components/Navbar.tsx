@@ -15,7 +15,7 @@ const Navbar: React.FC<NavbarProps> = ({ onShopClick }) => {
             <div className="p-2 bg-orange-100 rounded-full">
               <Heart className="w-5 h-5 text-orange-600 fill-current" />
             </div>
-            <span className="text-2xl font-serif font-bold tracking-tight text-gray-900">SoulPet</span>
+            <span className="text-2xl font-serif font-bold tracking-tight text-gray-900">SoulPetsUS</span>
           </div>
           
           <div className="hidden md:flex items-center space-x-12 text-sm font-medium text-gray-600 tracking-wide uppercase">
