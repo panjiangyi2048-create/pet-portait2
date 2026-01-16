@@ -1,0 +1,7 @@
+{
+  "name": " Capture Their Soul",
+  "description": "A premium pet portrait e-commerce site focusing on emotional connection and eternal memories.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
